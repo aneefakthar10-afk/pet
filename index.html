@@ -1,0 +1,3792 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetCare Hub — Premium Pet Care & Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== CSS VARIABLES & THEMES ===== */
+:root {
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --accent: #f97316;
+    --accent-dark: #ea580c;
+    --dark: #0f172a;
+    --dark2: #1e293b;
+    --gray: #64748b;
+    --gray-light: #94a3b8;
+    --light: #f1f5f9;
+    --white: #ffffff;
+    --bg: #ffffff;
+    --bg2: #f1f5f9;
+    --bg3: #e2e8f0;
+    --text: #0f172a;
+    --text2: #64748b;
+    --text3: #94a3b8;
+    --card-bg: #ffffff;
+    --card-border: rgba(0,0,0,0.06);
+    --nav-bg: rgba(15,23,42,0.95);
+    --shadow: 0 10px 40px rgba(0,0,0,0.08);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+    --shadow-xl: 0 30px 80px rgba(0,0,0,0.15);
+    --gradient1: linear-gradient(135deg, #0ea5e9, #6366f1);
+    --gradient2: linear-gradient(135deg, #f97316, #ef4444);
+    --gradient3: linear-gradient(135deg, #10b981, #059669);
+    --gradient4: linear-gradient(135deg, #8b5cf6, #ec4899);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --bg2: #1e293b;
+    --bg3: #334155;
+    --text: #f1f5f9;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --card-bg: #1e293b;
+    --card-border: rgba(255,255,255,0.06);
+    --shadow: 0 10px 40px rgba(0,0,0,0.3);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.4);
+    --shadow-xl: 0 30px 80px rgba(0,0,0,0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: hidden;
+    transition: background 0.5s, color 0.5s;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor-paw {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    z-index: 99999;
+    font-size: 20px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, opacity 0.3s;
+    opacity: 0;
+}
+
+.cursor-paw.visible { opacity: 1; }
+
+/* ===== PRELOADER ===== */
+.preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    transition: opacity 0.6s, visibility 0.6s;
+}
+
+.preloader.hidden { opacity: 0; visibility: hidden; }
+
+.paw-loader {
+    font-size: 60px;
+    animation: pawBounce 1s infinite;
+}
+
+@keyframes pawBounce {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.3) rotate(15deg); opacity: 0.7; }
+}
+
+.loader-text {
+    color: white;
+    margin-top: 20px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.loader-bar {
+    width: 200px;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    background: var(--gradient2);
+    border-radius: 3px;
+    animation: loadBar 1.5s ease forwards;
+}
+
+@keyframes loadBar {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* ===== SCROLL PROGRESS ===== */
+.scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    background: var(--gradient2);
+    z-index: 10000;
+    transition: width 0.1s;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    transition: var(--transition);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+nav.scrolled {
+    padding: 10px 5%;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    background: var(--gradient2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-icon { font-size: 32px; animation: pawFloat 3s ease-in-out infinite; }
+
+@keyframes pawFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 13px;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-cta {
+    background: var(--gradient2) !important;
+    color: white !important;
+    padding: 10px 20px !important;
+    border-radius: 50px !important;
+    font-weight: 600 !important;
+    margin-left: 10px;
+}
+
+.nav-cta:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(249,115,22,0.4);
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 15px;
+}
+
+.nav-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+    position: relative;
+}
+
+.nav-icon-btn:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.theme-toggle {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* HAMBURGER */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 10001;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+/* ===== HERO ===== */
+.hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(14,165,233,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(249,115,22,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(99,102,241,0.1) 0%, transparent 50%);
+}
+
+.hero-particles { position: absolute; inset: 0; overflow: hidden; }
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 5%;
+    z-index: 10;
+    width: 100%;
+}
+
+.hero-text { color: white; }
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    animation: fadeInDown 0.8s ease;
+}
+
+.hero-badge i { color: var(--accent); }
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero h1 .highlight {
+    background: var(--gradient2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+    font-size: clamp(15px, 1.5vw, 18px);
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 30px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--gradient2);
+    color: white;
+    box-shadow: 0 8px 30px rgba(249,115,22,0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(249,115,22,0.5);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: white;
+    transform: translateY(-3px);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 45px;
+    animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+.stat { text-align: center; }
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 800;
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px; }
+
+/* HERO VISUAL */
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: fadeInUp 0.8s ease 0.5s both;
+}
+
+.hero-image-wrapper {
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: var(--gradient1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 180px;
+    position: relative;
+    animation: heroPulse 4s ease-in-out infinite;
+}
+
+@keyframes heroPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.hero-float-card {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    padding: 15px 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: floatCard 3s ease-in-out infinite;
+}
+
+.hero-float-card:nth-child(2) { top: 10%; right: -20%; animation-delay: 0s; }
+.hero-float-card:nth-child(3) { bottom: 15%; left: -15%; animation-delay: 1s; }
+.hero-float-card:nth-child(4) { bottom: 5%; right: -10%; animation-delay: 2s; }
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.float-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.float-icon.orange { background: rgba(249,115,22,0.3); }
+.float-icon.blue { background: rgba(14,165,233,0.3); }
+.float-icon.green { background: rgba(16,185,129,0.3); }
+
+.float-text small { font-size: 11px; color: rgba(255,255,255,0.6); }
+.float-text p { font-size: 14px; font-weight: 700; }
+
+/* ===== SECTION STYLES ===== */
+section { padding: 100px 5%; }
+
+.section-header { text-align: center; margin-bottom: 60px; }
+
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(14,165,233,0.1);
+    color: var(--primary);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    color: var(--text2);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* ===== BRANDS MARQUEE ===== */
+.brands {
+    padding: 40px 0;
+    background: var(--bg2);
+    overflow: hidden;
+}
+
+.brands-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.brand-item {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text3);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.4;
+    transition: var(--transition);
+}
+
+.brand-item:hover { opacity: 1; color: var(--primary); }
+
+/* ===== ABOUT / FEATURES ===== */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-card {
+    background: var(--card-bg);
+    padding: 35px 25px;
+    border-radius: var(--radius);
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+}
+
+.about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: var(--gradient1);
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+.about-card:hover::before { transform: scaleX(1); }
+
+.about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.about-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin: 0 auto 18px;
+}
+
+.about-card:nth-child(1) .about-icon { background: rgba(14,165,233,0.1); color: var(--primary); }
+.about-card:nth-child(2) .about-icon { background: rgba(249,115,22,0.1); color: var(--accent); }
+.about-card:nth-child(3) .about-icon { background: rgba(99,102,241,0.1); color: #6366f1; }
+.about-card:nth-child(4) .about-icon { background: rgba(16,185,129,0.1); color: #10b981; }
+
+.about-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+.about-card p { color: var(--text2); line-height: 1.7; font-size: 14px; }
+
+/* ===== SERVICES ===== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid var(--card-border);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.service-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    position: relative;
+}
+
+.service-card:nth-child(1) .service-img { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.service-card:nth-child(2) .service-img { background: linear-gradient(135deg, #fed7aa, #fdba74); }
+.service-card:nth-child(3) .service-img { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.service-card:nth-child(4) .service-img { background: linear-gradient(135deg, #e9d5ff, #d8b4fe); }
+.service-card:nth-child(5) .service-img { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+.service-card:nth-child(6) .service-img { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+
+.service-body { padding: 22px; }
+.service-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.service-body p { color: var(--text2); font-size: 13px; line-height: 1.7; margin-bottom: 15px; }
+
+.service-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price { font-size: 22px; font-weight: 800; color: var(--primary); }
+.price small { font-size: 12px; color: var(--text2); font-weight: 400; }
+
+.service-btn {
+    padding: 8px 18px;
+    background: var(--gradient1);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+}
+
+.service-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(14,165,233,0.4);
+}
+
+/* ===== PRODUCTS ===== */
+.products { background: var(--bg2); }
+
+.products-filter {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border: 2px solid var(--bg3);
+    background: var(--card-bg);
+    color: var(--text2);
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--gradient1);
+    color: white;
+    border-color: transparent;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid var(--card-border);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    z-index: 5;
+}
+
+.badge-hot { background: var(--gradient2); }
+.badge-new { background: var(--gradient3); }
+.badge-sale { background: var(--gradient4); }
+
+.product-img-wrap {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background: var(--bg2);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15,23,42,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-overlay { opacity: 1; }
+
+.product-overlay button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    color: var(--dark);
+    font-size: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(20px);
+}
+
+.product-card:hover .product-overlay button { transform: translateY(0); }
+.product-overlay button:hover { background: var(--accent); color: white; }
+
+.product-overlay button.wishlisted { background: #ef4444; color: white; }
+
+.product-info { padding: 18px; }
+
+.product-category {
+    font-size: 11px;
+    color: var(--primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-info h3 { font-size: 16px; font-weight: 700; margin: 6px 0; }
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.product-rating i { color: #fbbf24; font-size: 12px; }
+.product-rating span { font-size: 12px; color: var(--text3); }
+
+.product-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-price { font-size: 20px; font-weight: 800; }
+.old-price { font-size: 13px; color: var(--text3); text-decoration: line-through; font-weight: 400; margin-left: 6px; }
+
+.add-cart-btn {
+    padding: 8px 16px;
+    background: var(--gradient1);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+}
+
+.add-cart-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(14,165,233,0.4);
+}
+
+/* ===== PRICING ===== */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.pricing-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 35px 28px;
+    text-align: center;
+    transition: var(--transition);
+    border: 2px solid var(--card-border);
+    position: relative;
+}
+
+.pricing-card.popular {
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+.popular-tag {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient1);
+    color: white;
+    padding: 5px 20px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.pricing-card.popular:hover { transform: scale(1.05) translateY(-8px); }
+
+.pricing-icon { font-size: 40px; margin-bottom: 12px; }
+.pricing-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+
+.pricing-amount {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 12px 0;
+}
+
+.pricing-amount small { font-size: 14px; color: var(--text3); font-weight: 400; }
+
+.pricing-features {
+    list-style: none;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.pricing-features li {
+    padding: 7px 0;
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pricing-features li i { color: #10b981; font-size: 13px; }
+.pricing-features li i.fa-xmark { color: #ef4444; }
+
+.pricing-btn {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+}
+
+.pricing-btn:hover,
+.pricing-card.popular .pricing-btn {
+    background: var(--gradient1);
+    color: white;
+    border-color: transparent;
+}
+
+/* ===== PET AGE CALCULATOR ===== */
+.calculator {
+    background: var(--bg2);
+}
+
+.calc-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--card-border);
+}
+
+.calc-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.calc-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.calc-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.calc-group select,
+.calc-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--bg3);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: var(--transition);
+}
+
+.calc-group select:focus,
+.calc-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(14,165,233,0.1);
+}
+
+.calc-result {
+    text-align: center;
+    padding: 25px;
+    background: var(--gradient1);
+    border-radius: var(--radius);
+    color: white;
+    display: none;
+}
+
+.calc-result h3 { font-size: 18px; margin-bottom: 8px; }
+.calc-result .age-number { font-size: 56px; font-weight: 900; }
+.calc-result p { font-size: 14px; opacity: 0.9; }
+
+.calc-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--gradient2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+}
+
+.calc-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(249,115,22,0.3); }
+
+/* ===== PET ADOPTION ===== */
+.adoption-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.adoption-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid var(--card-border);
+}
+
+.adoption-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+.adoption-img {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    position: relative;
+}
+
+.adoption-card:nth-child(1) .adoption-img { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.adoption-card:nth-child(2) .adoption-img { background: linear-gradient(135deg, #fed7aa, #fdba74); }
+.adoption-card:nth-child(3) .adoption-img { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.adoption-card:nth-child(4) .adoption-img { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+
+.adoption-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+}
+
+.status-available { background: var(--gradient3); }
+.status-pending { background: var(--gradient4); }
+
+.adoption-info { padding: 22px; }
+.adoption-info h3 { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
+
+.adoption-meta {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+}
+
+.adoption-meta span {
+    font-size: 12px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.adoption-meta span i { color: var(--primary); font-size: 11px; }
+
+.adoption-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--gradient2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+    margin-top: 10px;
+}
+
+.adoption-btn:hover { transform: scale(1.02); box-shadow: 0 5px 20px rgba(249,115,22,0.4); }
+
+/* ===== GALLERY ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    height: 200px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.gallery-item:nth-child(1) { background: linear-gradient(135deg, #dbeafe, #93c5fd); }
+.gallery-item:nth-child(2) { background: linear-gradient(135deg, #fed7aa, #fb923c); }
+.gallery-item:nth-child(3) { background: linear-gradient(135deg, #d1fae5, #6ee7b7); }
+.gallery-item:nth-child(4) { background: linear-gradient(135deg, #e9d5ff, #c084fc); }
+.gallery-item:nth-child(5) { background: linear-gradient(135deg, #fce7f3, #f472b6); }
+.gallery-item:nth-child(6) { background: linear-gradient(135deg, #fef3c7, #fbbf24); }
+
+.gallery-item:hover { transform: scale(1.05); }
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15,23,42,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+    color: white;
+}
+
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay h4 { font-size: 15px; margin-top: 8px; }
+
+/* ===== BEFORE/AFTER ===== */
+.before-after {
+    background: var(--bg2);
+}
+
+.ba-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.ba-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 420px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+}
+
+.ba-slider {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    cursor: ew-resize;
+}
+
+.ba-before, .ba-after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+}
+
+.ba-before {
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+    z-index: 2;
+    width: 50%;
+    overflow: hidden;
+}
+
+.ba-after { background: linear-gradient(135deg, #dbeafe, #93c5fd); }
+
+.ba-handle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: white;
+    z-index: 3;
+    cursor: ew-resize;
+}
+
+.ba-handle::after {
+    content: '⟷';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    font-size: 14px;
+}
+
+.ba-label {
+    position: absolute;
+    bottom: 10px;
+    padding: 4px 12px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 50px;
+    z-index: 4;
+}
+
+.ba-label.before-label { left: 10px; }
+.ba-label.after-label { right: 10px; }
+
+.ba-info { padding: 20px; text-align: center; }
+.ba-info h4 { font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+.ba-info p { font-size: 13px; color: var(--text2); }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { background: var(--dark); color: white; position: relative; overflow: hidden; }
+
+.testimonials::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(14,165,233,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(249,115,22,0.08) 0%, transparent 50%);
+}
+
+.testimonials .section-badge { background: rgba(255,255,255,0.1); color: var(--accent); }
+.testimonials .section-header h2 { color: white; }
+.testimonials .section-header p { color: rgba(255,255,255,0.6); }
+
+.testimonials-slider {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+}
+
+.testimonial-slide {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+}
+
+.testimonial-slide.active { display: block; animation: fadeInUp 0.5s ease; }
+
+.testimonial-stars { color: #fbbf24; margin-bottom: 15px; font-size: 16px; }
+
+.testimonial-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.testimonial-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+}
+
+.testimonial-card:nth-child(1) .testimonial-avatar { background: var(--gradient1); }
+.testimonial-card:nth-child(2) .testimonial-avatar { background: var(--gradient2); }
+.testimonial-card:nth-child(3) .testimonial-avatar { background: var(--gradient3); }
+
+.testimonial-name { font-weight: 700; font-size: 15px; }
+.testimonial-role { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.slider-dot.active { background: var(--accent); width: 30px; border-radius: 5px; }
+
+/* ===== BLOG ===== */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.blog-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid var(--card-border);
+}
+
+.blog-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+.blog-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.blog-card:nth-child(1) .blog-img { background: linear-gradient(135deg, #dbeafe, #93c5fd); }
+.blog-card:nth-child(2) .blog-img { background: linear-gradient(135deg, #fed7aa, #fb923c); }
+.blog-card:nth-child(3) .blog-img { background: linear-gradient(135deg, #d1fae5, #6ee7b7); }
+
+.blog-body { padding: 22px; }
+
+.blog-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(14,165,233,0.1);
+    color: var(--primary);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.blog-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+.blog-body p { font-size: 13px; color: var(--text2); line-height: 1.7; margin-bottom: 15px; }
+
+.blog-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text3);
+}
+
+.read-more {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.read-more:hover { color: var(--accent); }
+
+/* ===== TEAM ===== */
+.team { background: var(--bg2); }
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 30px 20px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid var(--card-border);
+}
+
+.team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+
+.team-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    margin: 0 auto 15px;
+}
+
+.team-card:nth-child(1) .team-avatar { background: linear-gradient(135deg, #dbeafe, #93c5fd); }
+.team-card:nth-child(2) .team-avatar { background: linear-gradient(135deg, #fed7aa, #fb923c); }
+.team-card:nth-child(3) .team-avatar { background: linear-gradient(135deg, #d1fae5, #6ee7b7); }
+.team-card:nth-child(4) .team-avatar { background: linear-gradient(135deg, #e9d5ff, #c084fc); }
+
+.team-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.team-role { color: var(--primary); font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+
+.team-socials { display: flex; justify-content: center; gap: 8px; }
+
+.team-socials a {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text3);
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 13px;
+}
+
+.team-socials a:hover { background: var(--gradient1); color: white; transform: translateY(-3px); }
+
+/* ===== APP DOWNLOAD ===== */
+.app-download {
+    background: var(--gradient1);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.app-download::before {
+    content: '🐾';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.05;
+    top: -40px;
+    right: -40px;
+}
+
+.app-content { position: relative; z-index: 5; max-width: 700px; margin: 0 auto; }
+.app-content h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin-bottom: 15px; }
+.app-content p { font-size: 16px; opacity: 0.9; margin-bottom: 30px; }
+
+.app-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+
+.app-btn {
+    padding: 14px 28px;
+    background: white;
+    color: var(--dark);
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.app-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.app-btn i { font-size: 22px; }
+.app-btn small { font-size: 11px; font-weight: 400; display: block; text-align: left; }
+
+/* ===== FAQ ===== */
+.faq-container { max-width: 800px; margin: 0 auto; }
+
+.faq-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faq-item:hover { box-shadow: var(--shadow); }
+
+.faq-question {
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.faq-question:hover { color: var(--primary); }
+.faq-question i { transition: var(--transition); color: var(--primary); }
+.faq-item.active .faq-question i { transform: rotate(180deg); }
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.faq-answer p { padding: 0 22px 18px; color: var(--text2); line-height: 1.7; font-size: 14px; }
+.faq-item.active .faq-answer { max-height: 200px; }
+
+/* ===== NEWSLETTER ===== */
+.newsletter {
+    background: var(--bg2);
+    text-align: center;
+}
+
+.newsletter-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 50px 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--card-border);
+}
+
+.newsletter-box h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+.newsletter-box p { color: var(--text2); margin-bottom: 25px; font-size: 15px; }
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px 20px;
+    border: 2px solid var(--bg3);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 50px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: var(--transition);
+}
+
+.newsletter-form input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(14,165,233,0.1); }
+
+.newsletter-form button {
+    padding: 13px 28px;
+    background: var(--gradient2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+}
+
+.newsletter-form button:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(249,115,22,0.3); }
+
+/* ===== CONTACT ===== */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 22px; }
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.contact-item:nth-child(1) .contact-icon { background: rgba(14,165,233,0.1); color: var(--primary); }
+.contact-item:nth-child(2) .contact-icon { background: rgba(249,115,22,0.1); color: var(--accent); }
+.contact-item:nth-child(3) .contact-icon { background: rgba(99,102,241,0.1); color: #6366f1; }
+.contact-item:nth-child(4) .contact-icon { background: rgba(16,185,129,0.1); color: #10b981; }
+
+.contact-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.contact-item p { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+.contact-form {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--card-border);
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--bg3);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(14,165,233,0.1);
+}
+
+.form-group textarea { height: 110px; resize: vertical; }
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--gradient1);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(14,165,233,0.4); }
+
+/* ===== MAP ===== */
+.map-container {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    height: 300px;
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    position: relative;
+    border: 1px solid var(--card-border);
+}
+
+.map-overlay-text {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: var(--card-bg);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.7);
+    padding: 60px 5% 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+
+.footer-brand h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.footer-brand h3 span {
+    background: var(--gradient2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-brand p { font-size: 13px; line-height: 1.7; margin-bottom: 18px; }
+
+.footer-socials { display: flex; gap: 10px; }
+
+.footer-socials a {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-socials a:hover { background: var(--gradient1); color: white; border-color: transparent; transform: translateY(-3px); }
+
+.footer-col h4 { color: white; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 8px; }
+
+.footer-col ul li a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.footer-col ul li a:hover { color: var(--accent); padding-left: 5px; }
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-bottom p { font-size: 12px; }
+.footer-bottom-links { display: flex; gap: 18px; }
+
+.footer-bottom-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.footer-bottom-links a:hover { color: var(--accent); }
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gradient2);
+    color: white;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(249,115,22,0.4);
+}
+
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { transform: translateY(-5px); }
+
+/* ===== CHAT WIDGET ===== */
+.chat-widget {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9998;
+}
+
+.chat-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--gradient1);
+    color: white;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 25px rgba(14,165,233,0.4);
+    position: relative;
+}
+
+.chat-btn:hover { transform: scale(1.1); }
+
+.chat-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    animation: chatPulse 2s infinite;
+}
+
+@keyframes chatPulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.chat-box {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    width: 320px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    display: none;
+    animation: chatOpen 0.3s ease;
+}
+
+.chat-box.open { display: block; }
+
+@keyframes chatOpen {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-header {
+    background: var(--gradient1);
+    color: white;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.chat-header-info h4 { font-size: 14px; font-weight: 700; }
+.chat-header-info small { font-size: 11px; opacity: 0.8; }
+
+.chat-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    height: 250px;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-msg {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.chat-msg.bot {
+    background: var(--bg2);
+    color: var(--text);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-msg.user {
+    background: var(--gradient1);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--card-border);
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid var(--bg3);
+    border-radius: 50px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+.chat-input-area input:focus { border-color: var(--primary); }
+
+.chat-send {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--gradient1);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.chat-send:hover { transform: scale(1.1); }
+
+/* ===== COOKIE BANNER ===== */
+.cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark);
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    z-index: 9997;
+    transform: translateY(100%);
+    transition: transform 0.5s ease;
+    flex-wrap: wrap;
+}
+
+.cookie-banner.show { transform: translateY(0); }
+
+.cookie-banner p { font-size: 13px; opacity: 0.8; flex: 1; }
+.cookie-banner p a { color: var(--primary); }
+
+.cookie-btns { display: flex; gap: 10px; }
+
+.cookie-accept {
+    padding: 8px 20px;
+    background: var(--gradient2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cookie-decline {
+    padding: 8px 20px;
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    max-width: 500px;
+    width: 100%;
+    overflow: hidden;
+    animation: fadeInUp 0.3s ease;
+}
+
+.modal-header {
+    padding: 25px 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 { font-size: 22px; font-weight: 800; }
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-close:hover { background: #ef4444; color: white; }
+
+.modal-body { padding: 25px; }
+
+.modal-product {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-product-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background: var(--bg2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+.modal-product-info h4 { font-size: 17px; font-weight: 700; }
+.modal-product-info .price { color: var(--primary); font-size: 20px; font-weight: 800; }
+
+.modal-qty {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.qty-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--bg3);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.qty-num { font-size: 18px; font-weight: 700; min-width: 30px; text-align: center; }
+
+.modal-add-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--gradient2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+}
+
+.modal-add-btn:hover { transform: scale(1.02); box-shadow: 0 5px 20px rgba(249,115,22,0.4); }
+
+/* ===== TOAST ===== */
+.toast {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 99999;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--card-border);
+    transform: translateX(120%);
+}
+
+.toast.show { transform: translateX(0); }
+.toast i { color: #10b981; font-size: 18px; }
+
+/* ===== SEARCH MODAL ===== */
+.search-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    z-index: 99999;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 120px;
+}
+
+.search-modal.show { display: flex; }
+
+.search-box {
+    width: 90%;
+    max-width: 600px;
+    animation: fadeInDown 0.3s ease;
+}
+
+.search-input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 5px;
+    box-shadow: var(--shadow-xl);
+}
+
+.search-input-wrap input {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    outline: none;
+}
+
+.search-input-wrap button {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--gradient1);
+    color: white;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.search-suggestions {
+    background: var(--card-bg);
+    border-radius: 12px;
+    margin-top: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.search-suggestion {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text);
+}
+
+.search-suggestion:hover { background: var(--bg2); }
+.search-suggestion i { color: var(--text3); }
+.search-suggestion span { font-size: 14px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 968px) {
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { display: none; }
+    .hero-buttons { justify-content: center; }
+    .hero-stats { justify-content: center; }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--dark);
+        flex-direction: column;
+        padding: 80px 30px 30px;
+        transition: var(--transition);
+        align-items: flex-start;
+        gap: 5px;
+        overflow-y: auto;
+    }
+
+    .nav-links.open { right: 0; }
+    .nav-links a { width: 100%; padding: 12px 16px; }
+
+    .hamburger { display: flex; }
+
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+
+    .pricing-card.popular { transform: scale(1); }
+    .pricing-card.popular:hover { transform: translateY(-8px); }
+}
+
+@media (max-width: 600px) {
+    section { padding: 60px 5%; }
+    .hero-stats { flex-direction: column; gap: 12px; }
+    .stat-number { font-size: 26px; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .ba-container { flex-direction: column; }
+    .chat-box { width: 280px; }
+}
+
+/* ===== MOBILE NAV OVERLAY ===== */
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9997;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.nav-overlay.active { opacity: 1; visibility: visible; }
+
+/* ===== WISHLIST HEART ANIMATION ===== */
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.3); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.heart-beat { animation: heartBeat 0.5s; }
+</style>
+</head>
+
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-paw" id="cursorPaw">🐾</div>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="paw-loader">🐾</div>
+    <div class="loader-text">Loading</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- SEARCH MODAL -->
+<div class="search-modal" id="searchModal">
+    <div class="search-box">
+        <div class="search-input-wrap">
+            <input type="text" placeholder="Search products, services..." id="searchInput" oninput="handleSearch(this.value)">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="search-suggestions" id="searchSuggestions" style="display:none">
+            <div class="search-suggestion" onclick="closeSearch()"><i class="fas fa-paw"></i><span>Premium Dog Food</span></div>
+            <div class="search-suggestion" onclick="closeSearch()"><i class="fas fa-paw"></i><span>Cat Grooming Service</span></div>
+            <div class="search-suggestion" onclick="closeSearch()"><i class="fas fa-paw"></i><span>Pet Vaccination</span></div>
+            <div class="search-suggestion" onclick="closeSearch()"><i class="fas fa-paw"></i><span>Pet Boarding Plans</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Quick View</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-product">
+                <div class="modal-product-img" id="modalEmoji">🐕</div>
+                <div class="modal-product-info">
+                    <h4 id="modalName">Premium Dog Kibble</h4>
+                    <div class="price" id="modalPrice">₹499</div>
+                </div>
+            </div>
+            <div class="modal-qty">
+                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                <span class="qty-num" id="qtyNum">1</span>
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="modal-add-btn" onclick="addToCartFromModal()">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <div class="logo">
+        <span class="logo-icon">🐾</span>
+        PetCare<span>Hub</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#adoption">Adopt</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="nav-cta" onclick="openCartModal()">
+            <i class="fas fa-shopping-cart"></i> Cart
+        </a>
+    </div>
+    <div class="nav-icons">
+        <button class="nav-icon-btn" onclick="openSearch()" title="Search">
+            <i class="fas fa-search"></i>
+        </button>
+        <button class="nav-icon-btn theme-toggle" onclick="toggleTheme()" title="Toggle Theme" id="themeBtn">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="nav-icon-btn cart-icon" onclick="openCartModal()" title="Cart">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+        </button>
+    </div>
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <i class="fas fa-heart"></i>
+                Trusted by 10,000+ Pet Parents
+            </div>
+            <h1>Because Your Pets<br>Deserve the <span class="highlight">Best</span></h1>
+            <p class="hero-desc">Premium care, nutrition, and grooming services — all under one roof. Your pet's happiness is our mission. <span id="typedText"></span></p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    <i class="fas fa-paw"></i> Explore Services
+                </a>
+                <a href="#products" class="btn btn-outline">
+                    <i class="fas fa-bag-shopping"></i> Shop Now
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number" data-target="10000">0</div>
+                    <div class="stat-label">Happy Pets</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Expert Vets</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" data-target="99">0</div>
+                    <div class="stat-label">% Satisfaction</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-wrapper">
+                🐕
+                <div class="hero-float-card">
+                    <div class="float-icon orange">⭐</div>
+                    <div class="float-text">
+                        <small>Rating</small>
+                        <p>4.9/5</p>
+                    </div>
+                </div>
+                <div class="hero-float-card">
+                    <div class="float-icon blue">🏆</div>
+                    <div class="float-text">
+                        <small>Awards</small>
+                        <p>15+ Won</p>
+                    </div>
+                </div>
+                <div class="hero-float-card">
+                    <div class="float-icon green">💚</div>
+                    <div class="float-text">
+                        <small>Pets Adopted</small>
+                        <p>2,500+</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BRANDS MARQUEE -->
+<div class="brands">
+    <div class="brands-track">
+        <div class="brand-item">🐕 Royal Canin</div>
+        <div class="brand-item">🐈 Whiskas</div>
+        <div class="brand-item">🦴 Pedigree</div>
+        <div class="brand-item">🐾 Purina</div>
+        <div class="brand-item">🐦 Kaytee</div>
+        <div class="brand-item">🐰 Oxbow</div>
+        <div class="brand-item">🐕 Eukanuba</div>
+        <div class="brand-item">🐈 Me-O</div>
+        <div class="brand-item">🐕 Royal Canin</div>
+        <div class="brand-item">🐈 Whiskas</div>
+        <div class="brand-item">🦴 Pedigree</div>
+        <div class="brand-item">🐾 Purina</div>
+        <div class="brand-item">🐦 Kaytee</div>
+        <div class="brand-item">🐰 Oxbow</div>
+        <div class="brand-item">🐕 Eukanuba</div>
+        <div class="brand-item">🐈 Me-O</div>
+    </div>
+</div>
+
+<!-- ABOUT / FEATURES -->
+<section class="about" id="about">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-info-circle"></i> About Us</div>
+        <h2>Why Choose PetCare Hub?</h2>
+        <p>We combine love, expertise, and premium products to give your furry friends the life they deserve.</p>
+    </div>
+    <div class="about-grid">
+        <div class="about-card reveal">
+            <div class="about-icon"><i class="fas fa-shield-heart"></i></div>
+            <h3>Trusted Care</h3>
+            <p>5+ years of trusted pet care services with certified professionals and veterinarians.</p>
+        </div>
+        <div class="about-card reveal">
+            <div class="about-icon"><i class="fas fa-truck-fast"></i></div>
+            <h3>Fast Delivery</h3>
+            <p>Same-day delivery for pet food and essentials right to your doorstep.</p>
+        </div>
+        <div class="about-card reveal">
+            <div class="about-icon"><i class="fas fa-certificate"></i></div>
+            <h3>Premium Quality</h3>
+            <p>Only the best brands and organic products for your beloved pets.</p>
+        </div>
+        <div class="about-card reveal">
+            <div class="about-icon"><i class="fas fa-headset"></i></div>
+            <h3>24/7 Support</h3>
+            <p>Round-the-clock customer support and emergency vet consultation.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-concierge-bell"></i> Services</div>
+        <h2>What We Offer</h2>
+        <p>From grooming to healthcare, we provide everything your pet needs to stay happy and healthy.</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card reveal">
+            <div class="service-img">🛁</div>
+            <div class="service-body">
+                <h3>Pet Grooming</h3>
+                <p>Professional bathing, haircutting, nail trimming, and ear cleaning for all breeds.</p>
+                <div class="service-price">
+                    <div class="price">₹499 <small>/session</small></div>
+                    <button class="service-btn" onclick="addToCart()">Book Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-img">🏥</div>
+            <div class="service-body">
+                <h3>Vet Consultation</h3>
+                <p>Expert veterinary checkups, vaccinations, and health assessments.</p>
+                <div class="service-price">
+                    <div class="price">₹799 <small>/visit</small></div>
+                    <button class="service-btn" onclick="addToCart()">Book Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-img">🦴</div>
+            <div class="service-body">
+                <h3>Pet Training</h3>
+                <p>Behavioral training, obedience classes, and socialization programs.</p>
+                <div class="service-price">
+                    <div class="price">₹1,299 <small>/month</small></div>
+                    <button class="service-btn" onclick="addToCart()">Book Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-img">🏠</div>
+            <div class="service-body">
+                <h3>Pet Boarding</h3>
+                <p>Safe and comfortable boarding facilities with 24/7 monitoring and care.</p>
+                <div class="service-price">
+                    <div class="price">₹899 <small>/night</small></div>
+                    <button class="service-btn" onclick="addToCart()">Book Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-img">🚗</div>
+            <div class="service-body">
+                <h3>Pet Transport</h3>
+                <p>Safe and comfortable pet transport for vet visits and travel needs.</p>
+                <div class="service-price">
+                    <div class="price">₹399 <small>/trip</small></div>
+                    <button class="service-btn" onclick="addToCart()">Book Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-img">📸</div>
+            <div class="service-body">
+                <h3>Pet Photography</h3>
+                <p>Professional pet photo sessions to capture your pet's cutest moments.</p>
+                <div class="service-price">
+                    <div class="price">₹1,999 <small>/session</small></div>
+                    <button class="service-btn" onclick="addToCart()">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-bag-shopping"></i> Products</div>
+        <h2>Featured Products</h2>
+        <p>Hand-picked premium products that your pets will absolutely love.</p>
+    </div>
+    <div class="products-filter reveal">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('food', this)">Food</button>
+        <button class="filter-btn" onclick="filterProducts('toys', this)">Toys</button>
+        <button class="filter-btn" onclick="filterProducts('grooming', this)">Grooming</button>
+        <button class="filter-btn" onclick="filterProducts('accessories', this)">Accessories</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+        <div class="product-card reveal" data-category="food" data-name="Premium Dog Kibble" data-price="₹499" data-emoji="🐕">
+            <span class="product-badge badge-hot">🔥 Bestseller</span>
+            <div class="product-img-wrap">
+                🐕
+                <div class="product-overlay">
+                    <button onclick="openQuickView('🐕', 'Premium Dog Kibble', '₹499')"><i class="fas fa-eye"></i></button>
+                    <button onclick="toggleWishlist(this)"><i class="far fa-heart"></i></button>
+                    <button onclick="addToCart()"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Dog Food</div>
+                <h3>Premium Dog Kibble</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i>
+                    <span>(128)</span>
+                </div>
+                <div class="product-price-row">
+                    <div class="product-price">₹499 <span class="old-price">₹699</span></div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card reveal" data-category="toys" data-name="Interactive Cat Toy Set" data-price="₹299" data-emoji="🐈">
+            <span class="product-badge badge-new">✨ New</span>
+            <div class="product-img-wrap">
+                🐈
+                <div class="product-overlay">
+                    <button onclick="openQuickView('🐈', 'Interactive Cat Toy Set', '₹299')"><i class="fas fa-eye"></i></button>
+                    <button onclick="toggleWishlist(this)"><i class="far fa-heart"></i></button>
+                    <button onclick="addToCart()"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Cat Toys</div>
+                <h3>Interactive Cat Toy Set</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(95)</span>
+                </div>
+                <div class="product-price-row">
+                    <div class="product-price">₹299 <span class="old-price">₹449</span></div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card reveal" data-category="grooming" data-name="Organic Pet Shampoo" data-price="₹199" data-emoji="🧴">
+            <span class="product-badge badge-sale">💰 30% Off</span>
+            <div class="product-img-wrap">
+                🧴
+                <div class="product-overlay">
+                    <button onclick="openQuickView('🧴', 'Organic Pet Shampoo', '₹199')"><i class="fas fa-eye"></i></button>
+                    <button onclick="toggleWishlist(this)"><i class="far fa-heart"></i></button>
+                    <button onclick="addToCart()"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Grooming</div>
+                <h3>Organic Pet Shampoo</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span>(73)</span>
+                </div>
+                <div class="product-price-row">
+                    <div class="product-price">₹199 <span class="old-price">₹349</span></div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card reveal" data-category="accessories" data-name="Adjustable Dog Leash" data-price="₹599" data-emoji="🦮">
+            <div class="product-img-wrap">
+                🦮
+                <div class="product-overlay">
+                    <button onclick="openQuickView('🦮', 'Adjustable Dog Leash', '₹599')"><i class="fas fa-eye"></i></button>
+                    <button onclick="toggleWishlist(this)"><i class="far fa-heart"></i></button>
+                    <button onclick="addToCart()"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Accessories</div>
+                <h3>Adjustable Dog Leash</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i>
+                    <span>(56)</span>
+                </div>
+                <div class="product-price-row">
+                    <div class="product-price">₹599 <span class="old-price">₹899</span></div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card reveal" data-category="food" data-name="Cat Wet Food Pack" data-price="₹349" data-emoji="🐱">
+            <span class="product-badge badge-hot">🔥 Hot</span>
+            <div class="product-img-wrap">
+                🐱
+                <div class="product-overlay">
+                    <button onclick="openQuickView('🐱', 'Cat Wet Food Pack', '₹349')"><i class="fas fa-eye"></i></button>
+                    <button onclick="toggleWishlist(this)"><i class="far fa-heart"></i></button>
+                    <button onclick="addToCart()"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Cat Food</div>
+                <h3>Cat Wet Food Pack</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>(210)</span>
+                </div>
+                <div class="product-price-row">
+                    <div class="product-price">₹349 <span class="old-price">₹499</span></div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card reveal" data-category="accessories" data-name="Pet Bed Premium" data-price="₹1,299" data-emoji="🛏️">
+            <span class="product-badge badge-new">✨ New</span>
+            <div class="product-img-wrap">
+                🛏️
+                <div class="product-overlay">
+                    <button onclick="openQuickView('🛏️', 'Pet Bed Premium', '₹1,299')"><i class="fas fa-eye"></i></button>
+                    <button onclick="toggleWishlist(this)"><i class="far fa-heart"></i></button>
+                    <button onclick="addToCart()"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Accessories</div>
+                <h3>Pet Bed Premium</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span>(42)</span>
+                </div>
+                <div class="product-price-row">
+                    <div class="product-price">₹1,299 <span class="old-price">₹1,799</span></div>
+                    <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PET AGE CALCULATOR -->
+<section class="calculator" id="calculator">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-calculator"></i> Fun Tool</div>
+        <h2>Pet Age Calculator</h2>
+        <p>Find out your pet's age in human years!</p>
+    </div>
+    <div class="calc-container reveal">
+        <div class="calc-row">
+            <div class="calc-group">
+                <label>Pet Type</label>
+                <select id="petType">
+                    <option value="dog">🐕 Dog</option>
+                    <option value="cat">🐈 Cat</option>
+                    <option value="rabbit">🐰 Rabbit</option>
+                    <option value="bird">🐦 Bird</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label>Age (in years)</label>
+                <input type="number" id="petAge" min="1" max="30" value="3" placeholder="Enter age">
+            </div>
+        </div>
+        <button class="calc-btn" onclick="calculatePetAge()">
+            <i class="fas fa-calculator"></i> Calculate Age
+        </button>
+        <div class="calc-result" id="calcResult" style="margin-top:20px">
+            <h3>Your Pet's Human Age</h3>
+            <div class="age-number" id="humanAge">28</div>
+            <p id="ageDescription">Your dog is in their prime adult years!</p>
+        </div>
+    </div>
+</section>
+
+<!-- PET ADOPTION -->
+<section id="adoption">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-heart"></i> Adoption</div>
+        <h2>Adopt a Friend</h2>
+        <p>Give a loving home to these adorable pets waiting for you.</p>
+    </div>
+    <div class="adoption-grid">
+        <div class="adoption-card reveal">
+            <div class="adoption-img">
+                🐕
+                <span class="adoption-status status-available">Available</span>
+            </div>
+            <div class="adoption-info">
+                <h3>Buddy</h3>
+                <p>Golden Retriever • Friendly & Playful</p>
+                <div class="adoption-meta">
+                    <span><i class="fas fa-venus-mars"></i> Male</span>
+                    <span><i class="fas fa-birthday-cake"></i> 2 Years</span>
+                    <span><i class="fas fa-syringe"></i> Vaccinated</span>
+                </div>
+                <button class="adoption-btn" onclick="showToast('Adoption request sent for Buddy! 🐕')">
+                    <i class="fas fa-heart"></i> Adopt Me
+                </button>
+            </div>
+        </div>
+        <div class="adoption-card reveal">
+            <div class="adoption-img">
+                🐈
+                <span class="adoption-status status-available">Available</span>
+            </div>
+            <div class="adoption-info">
+                <h3>Whiskers</h3>
+                <p>Persian Cat • Calm & Affectionate</p>
+                <div class="adoption-meta">
+                    <span><i class="fas fa-venus-mars"></i> Female</span>
+                    <span><i class="fas fa-birthday-cake"></i> 1 Year</span>
+                    <span><i class="fas fa-syringe"></i> Vaccinated</span>
+                </div>
+                <button class="adoption-btn" onclick="showToast('Adoption request sent for Whiskers! 🐈')">
+                    <i class="fas fa-heart"></i> Adopt Me
+                </button>
+            </div>
+        </div>
+        <div class="adoption-card reveal">
+            <div class="adoption-img">
+                🐰
+                <span class="adoption-status status-pending">Pending</span>
+            </div>
+            <div class="adoption-info">
+                <h3>Fluffy</h3>
+                <p>Holland Lop • Gentle & Cute</p>
+                <div class="adoption-meta">
+                    <span><i class="fas fa-venus-mars"></i> Female</span>
+                    <span><i class="fas fa-birthday-cake"></i> 6 Months</span>
+                    <span><i class="fas fa-syringe"></i> Vaccinated</span>
+                </div>
+                <button class="adoption-btn" onclick="showToast('Fluffy is pending adoption! Check back soon 🐰')">
+                    <i class="fas fa-bell"></i> Notify Me
+                </button>
+            </div>
+        </div>
+        <div class="adoption-card reveal">
+            <div class="adoption-img">
+                🐦
+                <span class="adoption-status status-available">Available</span>
+            </div>
+            <div class="adoption-info">
+                <h3>Mithu</h3>
+                <p>Indian Ringneck • Talkative & Smart</p>
+                <div class="adoption-meta">
+                    <span><i class="fas fa-venus-mars"></i> Male</span>
+                    <span><i class="fas fa-birthday-cake"></i> 1 Year</span>
+                    <span><i class="fas fa-syringe"></i> Healthy</span>
+                </div>
+                <button class="adoption-btn" onclick="showToast('Adoption request sent for Mithu! 🐦')">
+                    <i class="fas fa-heart"></i> Adopt Me
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-tags"></i> Pricing</div>
+        <h2>Care Plans</h2>
+        <p>Choose the perfect care plan for your furry friend.</p>
+    </div>
+    <div class="pricing-grid">
+        <div class="pricing-card reveal">
+            <div class="pricing-icon">🐾</div>
+            <h3>Basic Plan</h3>
+            <div class="pricing-amount">₹499<small>/mo</small></div>
+            <ul class="pricing-features">
+                <li><i class="fas fa-check"></i> Monthly health checkup</li>
+                <li><i class="fas fa-check"></i> Basic grooming session</li>
+                <li><i class="fas fa-check"></i> 10% product discount</li>
+                <li><i class="fas fa-xmark"></i> Priority booking</li>
+                <li><i class="fas fa-xmark"></i> Free home visit</li>
+            </ul>
+            <button class="pricing-btn" onclick="showToast('Basic plan selected! 🐾')">Get Started</button>
+        </div>
+        <div class="pricing-card popular reveal">
+            <span class="popular-tag">⭐ Most Popular</span>
+            <div class="pricing-icon">⭐</div>
+            <h3>Premium Plan</h3>
+            <div class="pricing-amount">₹999<small>/mo</small></div>
+            <ul class="pricing-features">
+                <li><i class="fas fa-check"></i> Bi-weekly health checkup</li>
+                <li><i class="fas fa-check"></i> Full grooming package</li>
+                <li><i class="fas fa-check"></i> 25% product discount</li>
+                <li><i class="fas fa-check"></i> Priority booking</li>
+                <li><i class="fas fa-xmark"></i> Free home visit</li>
+            </ul>
+            <button class="pricing-btn" onclick="showToast('Premium plan selected! ⭐')">Get Started</button>
+        </div>
+        <div class="pricing-card reveal">
+            <div class="pricing-icon">👑</div>
+            <h3>Royal Plan</h3>
+            <div class="pricing-amount">₹1,999<small>/mo</small></div>
+            <ul class="pricing-features">
+                <li><i class="fas fa-check"></i> Weekly health checkup</li>
+                <li><i class="fas fa-check"></i> Luxury grooming & spa</li>
+                <li><i class="fas fa-check"></i> 40% product discount</li>
+                <li><i class="fas fa-check"></i> Priority booking</li>
+                <li><i class="fas fa-check"></i> Free home visit</li>
+            </ul>
+            <button class="pricing-btn" onclick="showToast('Royal plan selected! 👑')">Get Started</button>
+        </div>
+    </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section class="before-after">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-sparkles"></i> Transformations</div>
+        <h2>Grooming Results</h2>
+        <p>See the amazing transformations of our grooming services.</p>
+    </div>
+    <div class="ba-container reveal">
+        <div class="ba-card">
+            <div class="ba-slider" onmousemove="handleBA(event, this)" ontouchmove="handleBA(event, this)">
+                <div class="ba-after">🐕✨<span class="ba-label after-label">After</span></div>
+                <div class="ba-before">🐕<span class="ba-label before-label">Before</span></div>
+                <div class="ba-handle"></div>
+            </div>
+            <div class="ba-info">
+                <h4>Buddy's Grooming</h4>
+                <p>Full body wash, haircut & nail trim</p>
+            </div>
+        </div>
+        <div class="ba-card">
+            <div class="ba-slider" onmousemove="handleBA(event, this)" ontouchmove="handleBA(event, this)">
+                <div class="ba-after">🐈✨<span class="ba-label after-label">After</span></div>
+                <div class="ba-before">🐈<span class="ba-label before-label">Before</span></div>
+                <div class="ba-handle"></div>
+            </div>
+            <div class="ba-info">
+                <h4>Whiskers' Makeover</h4>
+                <p>De-shedding treatment & fur styling</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-images"></i> Gallery</div>
+        <h2>Cute Moments</h2>
+        <p>Adorable moments captured from our happy pet clients.</p>
+    </div>
+    <div class="gallery-grid">
+        <div class="gallery-item reveal">🐕<div class="gallery-overlay"><i class="fas fa-expand" style="font-size:24px"></i><h4>Happy Golden Retriever</h4></div></div>
+        <div class="gallery-item reveal">🐈<div class="gallery-overlay"><i class="fas fa-expand" style="font-size:24px"></i><h4>Curious Persian Cat</h4></div></div>
+        <div class="gallery-item reveal">🐦<div class="gallery-overlay"><i class="fas fa-expand" style="font-size:24px"></i><h4>Colorful Parakeet</h4></div></div>
+        <div class="gallery-item reveal">🐰<div class="gallery-overlay"><i class="fas fa-expand" style="font-size:24px"></i><h4>Fluffy Bunny</h4></div></div>
+        <div class="gallery-item reveal">🐹<div class="gallery-overlay"><i class="fas fa-expand" style="font-size:24px"></i><h4>Tiny Hamster</h4></div></div>
+        <div class="gallery-item reveal">🦜<div class="gallery-overlay"><i class="fas fa-expand" style="font-size:24px"></i><h4>Majestic Cockatoo</h4></div></div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-quote-left"></i> Testimonials</div>
+        <h2>What Pet Parents Say</h2>
+        <p>Real reviews from our happy customers and their beloved pets.</p>
+    </div>
+    <div class="testimonials-slider reveal">
+        <div class="testimonial-slide active">
+            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="testimonial-text">"Amazing service! My golden retriever Max has never looked better after the grooming session. The team is so professional and caring."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">R</div>
+                <div><div class="testimonial-name">Rahul Sharma</div><div class="testimonial-role">Dog Parent — Max 🐕</div></div>
+            </div>
+        </div>
+        <div class="testimonial-slide">
+            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="testimonial-text">"My cat Luna loves the toys from PetCare Hub! The quality is outstanding and delivery was super fast. Highly recommended for all cat parents!"</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">P</div>
+                <div><div class="testimonial-name">Priya Patel</div><div class="testimonial-role">Cat Parent — Luna 🐈</div></div>
+            </div>
+        </div>
+        <div class="testimonial-slide">
+            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i></div>
+            <p class="testimonial-text">"The vet consultation was incredibly thorough. They caught an issue early and saved my parrot's life. Forever grateful to the PetCare Hub team!"</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">A</div>
+                <div><div class="testimonial-name">Amit Kumar</div><div class="testimonial-role">Bird Parent — Mithu 🦜</div></div>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <button class="slider-dot active" onclick="goToSlide(0)"></button>
+            <button class="slider-dot" onclick="goToSlide(1)"></button>
+            <button class="slider-dot" onclick="goToSlide(2)"></button>
+        </div>
+    </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-newspaper"></i> Blog</div>
+        <h2>Pet Care Tips</h2>
+        <p>Expert advice and stories for pet parents.</p>
+    </div>
+    <div class="blog-grid">
+        <div class="blog-card reveal">
+            <div class="blog-img">📝🐕</div>
+            <div class="blog-body">
+                <span class="blog-tag">Nutrition</span>
+                <h3>10 Superfoods Your Dog Needs in Their Diet</h3>
+                <p>Discover the essential superfoods that can boost your dog's health and energy levels naturally.</p>
+                <div class="blog-footer">
+                    <span><i class="far fa-calendar"></i> Jan 15, 2025</span>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </div>
+        <div class="blog-card reveal">
+            <div class="blog-img">📝🐈</div>
+            <div class="blog-body">
+                <span class="blog-tag">Behavior</span>
+                <h3>Understanding Your Cat's Body Language</h3>
+                <p>Learn what your cat is trying to tell you through their tail, ears, and vocalizations.</p>
+                <div class="blog-footer">
+                    <span><i class="far fa-calendar"></i> Jan 10, 2025</span>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </div>
+        <div class="blog-card reveal">
+            <div class="blog-img">📝🏥</div>
+            <div class="blog-body">
+                <span class="blog-tag">Health</span>
+                <h3>Essential Vaccination Schedule for Pets</h3>
+                <p>A complete guide to keeping your pet protected with the right vaccinations at the right time.</p>
+                <div class="blog-footer">
+                    <span><i class="far fa-calendar"></i> Jan 5, 2025</span>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-users"></i> Our Team</div>
+        <h2>Meet the Experts</h2>
+        <p>Passionate pet lovers who dedicate their lives to animal welfare.</p>
+    </div>
+    <div class="team-grid">
+        <div class="team-card reveal">
+            <div class="team-avatar">👨‍⚕️</div>
+            <h3>Aneef</h3>
+            <div class="team-role">Founder & CEO</div>
+            <div class="team-socials">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="team-card reveal">
+            <div class="team-avatar">👩‍💼</div>
+            <h3>John</h3>
+            <div class="team-role">Operations Manager</div>
+            <div class="team-socials">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="team-card reveal">
+            <div class="team-avatar">👩‍⚕️</div>
+            <h3>Dr. Sneha</h3>
+            <div class="team-role">Chief Veterinarian</div>
+            <div class="team-socials">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="team-card reveal">
+            <div class="team-avatar">👨‍🎨</div>
+            <h3>Ravi</h3>
+            <div class="team-role">Head Groomer</div>
+            <div class="team-socials">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- APP DOWNLOAD -->
+<section class="app-download">
+    <div class="app-content reveal">
+        <h2>Get the PetCare Hub App 📱</h2>
+        <p>Book services, order products, and track your pet's health — all from your phone.</p>
+        <div class="app-buttons">
+            <button class="app-btn" onclick="showToast('Coming soon on App Store! 🍎')">
+                <i class="fab fa-apple"></i>
+                <div><small>Download on</small>App Store</div>
+            </button>
+            <button class="app-btn" onclick="showToast('Coming soon on Google Play! 🤖')">
+                <i class="fab fa-google-play"></i>
+                <div><small>Get it on</small>Google Play</div>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-circle-question"></i> FAQ</div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Got questions? We've got answers.</p>
+    </div>
+    <div class="faq-container">
+        <div class="faq-item reveal">
+            <div class="faq-question" onclick="toggleFaq(this)">What types of pets do you care for?<i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>We care for all types of pets including dogs, cats, birds, rabbits, hamsters, fish, and reptiles. Our services are tailored to each species' specific needs.</p></div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-question" onclick="toggleFaq(this)">Do you offer emergency vet services?<i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>Yes! We have a 24/7 emergency helpline with on-call veterinarians. Our Premium and Royal plan members get priority emergency response.</p></div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-question" onclick="toggleFaq(this)">How does the grooming service work?<i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>You can book a grooming session online or by phone. We offer home pickup and drop-off, or you can bring your pet to our grooming center.</p></div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-question" onclick="toggleFaq(this)">What is your return policy for products?<i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>We offer a 30-day hassle-free return policy on all products. If your pet doesn't like it, we'll refund you — no questions asked!</p></div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-question" onclick="toggleFaq(this)">Can I cancel my care plan anytime?<i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>Yes, you can cancel or upgrade your care plan at any time. No cancellation fees apply. Refunds are processed within 5-7 business days.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <div class="newsletter-box reveal">
+        <h2>🐾 Stay in the Loop</h2>
+        <p>Subscribe for pet care tips, exclusive deals, and adorable pet stories!</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" id="newsletterEmail">
+            <button onclick="subscribeNewsletter()">Subscribe <i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="section-header reveal">
+        <div class="section-badge"><i class="fas fa-envelope"></i> Contact</div>
+        <h2>Get In Touch</h2>
+        <p>Have a question or want to book a service? We'd love to hear from you!</p>
+    </div>
+    <div class="contact-wrapper">
+        <div class="contact-info reveal">
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                <div><h4>Visit Us</h4><p>123 Pet Street, Animal City,<br>Mumbai, India 400001</p></div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <div><h4>Call Us</h4><p>+91 98765 43210<br>+91 12345 67890</p></div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div><h4>Email Us</h4><p>hello@petcarehub.com<br>support@petcarehub.com</p></div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                <div><h4>Working Hours</h4><p>Mon - Sat: 9 AM - 8 PM<br>Sunday: 10 AM - 5 PM</p></div>
+            </div>
+        </div>
+        <form class="contact-form reveal" onsubmit="return sendMsg(event)">
+            <div class="form-row">
+                <div class="form-group"><label>Your Name</label><input type="text" placeholder="John Doe" required></div>
+                <div class="form-group"><label>Your Email</label><input type="email" placeholder="john@email.com" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+                <div class="form-group">
+                    <label>Service</label>
+                    <select>
+                        <option>Select a service</option>
+                        <option>Pet Grooming</option>
+                        <option>Vet Consultation</option>
+                        <option>Pet Training</option>
+                        <option>Pet Boarding</option>
+                        <option>Product Inquiry</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your pet and what you need..."></textarea></div>
+            <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+    </div>
+    <div class="map-container reveal">
+        🗺️
+        <div class="map-overlay-text"><i class="fas fa-map-marker-alt" style="color:#ef4444"></i> PetCare Hub — Mumbai, India</div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h3>🐾 PetCare<span>Hub</span></h3>
+            <p>Your one-stop destination for premium pet care, products, and services. Because every pet deserves love and the best care possible.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#">Pet Grooming</a></li>
+                <li><a href="#">Vet Consultation</a></li>
+                <li><a href="#">Pet Training</a></li>
+                <li><a href="#">Pet Boarding</a></li>
+                <li><a href="#">Pet Transport</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#">Return Policy</a></li>
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 PetCare Hub | Made with ❤️ for Pets</p>
+        <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Sitemap</a>
+        </div>
+    </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})"><i class="fas fa-arrow-up"></i></button>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget">
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div class="chat-avatar">🐾</div>
+            <div class="chat-header-info">
+                <h4>PetCare Support</h4>
+                <small>🟢 Online now</small>
+            </div>
+            <button class="chat-close" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg bot">Hi there! 👋 Welcome to PetCare Hub. How can I help you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" placeholder="Type a message..." id="chatInput" onkeypress="if(event.key==='Enter')sendChat()">
+            <button class="chat-send" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chat-btn" onclick="toggleChat()">
+        <span class="chat-pulse"></span>
+        <i class="fas fa-comments"></i>
+    </button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg">Item added!</span></div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+    <p>🍪 We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="#">Learn More</a></p>
+    <div class="cookie-btns">
+        <button class="cookie-accept" onclick="acceptCookies()">Accept All</button>
+        <button class="cookie-decline" onclick="declineCookies()">Decline</button>
+    </div>
+</div>
+
+<script>
+// ===== PRELOADER =====
+window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 1500);
+    setTimeout(() => document.getElementById('cookieBanner').classList.add('show'), 3000);
+});
+
+// ===== CUSTOM CURSOR =====
+const cursor = document.getElementById('cursorPaw');
+document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    cursor.classList.add('visible');
+});
+document.addEventListener('mouseleave', () => cursor.classList.remove('visible'));
+
+// ===== PARTICLES =====
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    const size = Math.random() * 8 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = ['#0ea5e9','#f97316','#6366f1','#10b981','#f472b6'][Math.floor(Math.random()*5)];
+    p.style.animationDuration = Math.random()*15+10+'s';
+    p.style.animationDelay = Math.random()*10+'s';
+    particlesContainer.appendChild(p);
+}
+
+// ===== SCROLL PROGRESS =====
+window.addEventListener('scroll', () => {
+    const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+
+    // Active nav link
+    document.querySelectorAll('section[id]').forEach(s => {
+        const top = s.offsetTop - 100;
+        const h = s.offsetHeight;
+        const id = s.getAttribute('id');
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (link) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            if (window.scrollY >= top && window.scrollY < top + h) link.classList.add('active');
+        }
+    });
+});
+
+// ===== REVEAL ON SCROLL =====
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('active'), i * 80);
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+let counterStarted = false;
+const counterObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !counterStarted) {
+        counterStarted = true;
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-target'));
+            const step = target / 125;
+            let current = 0;
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) { current = target; clearInterval(timer); }
+                stat.textContent = Math.floor(current).toLocaleString() + (target === 99 ? '%' : '+');
+            }, 16);
+        });
+    }
+});
+const firstStat = document.querySelector('.stat-number');
+if (firstStat) counterObserver.observe(firstStat);
+
+// ===== TYPED TEXT EFFECT =====
+const typedTexts = ['🐕 Dogs', '🐈 Cats', '🐦 Birds', '🐰 Rabbits'];
+let textIndex = 0, charIndex = 0, isDeleting = false;
+const typedEl = document.getElementById('typedText');
+
+function typeEffect() {
+    const current = typedTexts[textIndex];
+    typedEl.textContent = isDeleting
+        ? current.substring(0, charIndex--)
+        : current.substring(0, charIndex++);
+
+    if (!isDeleting && charIndex > current.length) {
+        setTimeout(() => { isDeleting = true; typeEffect(); }, 2000);
+        return;
+    }
+    if (isDeleting && charIndex < 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % typedTexts.length;
+    }
+    setTimeout(typeEffect, isDeleting ? 50 : 100);
+}
+typeEffect();
+
+// ===== THEME TOGGLE =====
+function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    if (html.getAttribute('data-theme') === 'dark') {
+        html.setAttribute('data-theme', 'light');
+        btn.innerHTML = '<i class="fas fa-moon"></i>';
+    } else {
+        html.setAttribute('data-theme', 'dark');
+        btn.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+}
+
+// ===== HAMBURGER =====
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+const navOverlay = document.getElementById('navOverlay');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('open');
+    navOverlay.classList.toggle('active');
+});
+
+navOverlay.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('open');
+    navOverlay.classList.remove('active');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+        navOverlay.classList.remove('active');
+    });
+});
+
+// ===== CART =====
+let cartItems = 0;
+
+function addToCart() {
+    cartItems++;
+    document.getElementById('cartCount').textContent = cartItems;
+    const badge = document.getElementById('cartCount');
+    badge.style.animation = 'none';
+    setTimeout(() => badge.style.animation = 'heartBeat 0.5s', 10);
+    showToast('Product added to cart! 🛒');
+}
+
+function openCartModal() {
+    showToast(`You have ${cartItems} item(s) in your cart 🛒`);
+}
+
+// ===== PRODUCT FILTER =====
+function filterProducts(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+            card.style.display = 'block';
+            setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+        } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => card.style.display = 'none', 400);
+        }
+    });
+}
+
+// ===== QUICK VIEW MODAL =====
+let modalQty = 1;
+
+function openQuickView(emoji, name, price) {
+    document.getElementById('modalEmoji').textContent = emoji;
+    document.getElementById('modalName').textContent = name;
+    document.getElementById('modalPrice').textContent = price;
+    modalQty = 1;
+    document.getElementById('qtyNum').textContent = modalQty;
+    document.getElementById('productModal').classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('productModal').classList.remove('show');
+}
+
+function changeQty(delta) {
+    modalQty = Math.max(1, modalQty + delta);
+    document.getElementById('qtyNum').textContent = modalQty;
+}
+
+function addToCartFromModal() {
+    for (let i = 0; i < modalQty; i++) addToCart();
+    closeModal();
+}
+
+document.getElementById('productModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// ===== SEARCH =====
+function openSearch() {
+    document.getElementById('searchModal').classList.add('show');
+    document.getElementById('searchInput').focus();
+}
+
+function closeSearch() {
+    document.getElementById('searchModal').classList.remove('show');
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchSuggestions').style.display = 'none';
+}
+
+function handleSearch(val) {
+    document.getElementById('searchSuggestions').style.display = val.length > 0 ? 'block' : 'none';
+}
+
+document.getElementById('searchModal').addEventListener('click', function(e) {
+    if (e.target === this) closeSearch();
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        closeSearch();
+        closeModal();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        openSearch();
+    }
+});
+
+// ===== WISHLIST =====
+function toggleWishlist(btn) {
+    const icon = btn.querySelector('i');
+    if (icon.classList.contains('far')) {
+        icon.classList.remove('far');
+        icon.classList.add('fas');
+        icon.style.color = '#ef4444';
+        btn.classList.add('wishlisted');
+        showToast('Added to wishlist ❤️');
+    } else {
+        icon.classList.remove('fas');
+        icon.classList.add('far');
+        icon.style.color = '';
+        btn.classList.remove('wishlisted');
+        showToast('Removed from wishlist');
+    }
+}
+
+// ===== PET AGE CALCULATOR =====
+function calculatePetAge() {
+    const type = document.getElementById('petType').value;
+    const age = parseInt(document.getElementById('petAge').value);
+    const result = document.getElementById('calcResult');
+    let humanAge, desc;
+
+    switch(type) {
+        case 'dog':
+            humanAge = age <= 2 ? age * 10.5 : 21 + (age - 2) * 4;
+            desc = age <= 1 ? "Just a puppy! 🐶" : age <= 3 ? "In their prime youth! 🌟" : age <= 7 ? "Adult and mature 🐕" : "A wise senior companion 🧓";
+            break;
+        case 'cat':
+            humanAge = age <= 1 ? 15 : age <= 2 ? 24 : 24 + (age - 2) * 4;
+            desc = age <= 1 ? "Kitten energy! 🐱" : age <= 3 ? "Young and playful 😸" : age <= 7 ? "Fully grown adult 🐈" : "A graceful senior cat 🐈‍⬛";
+            break;
+        case 'rabbit':
+            humanAge = age * 8;
+            desc = age <= 2 ? "Young bunny! 🐰" : age <= 5 ? "Adult rabbit 🐇" : "Senior bunny 🧓";
+            break;
+        case 'bird':
+            humanAge = age * 6;
+            desc = age <= 2 ? "Young bird! 🐦" : age <= 5 ? "Adult bird 🕊️" : "Wise old bird 🦅";
+            break;
+    }
+
+    document.getElementById('humanAge').textContent = Math.floor(humanAge);
+    document.getElementById('ageDescription').textContent = desc;
+    result.style.display = 'block';
+    result.style.animation = 'fadeInUp 0.5s ease';
+}
+
+// ===== BEFORE/AFTER SLIDER =====
+function handleBA(e, slider) {
+    const rect = slider.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    let percent = ((clientX - rect.left) / rect.width) * 100;
+    percent = Math.max(5, Math.min(95, percent));
+    const before = slider.querySelector('.ba-before');
+    const handle = slider.querySelector('.ba-handle');
+    before.style.width = percent + '%';
+    handle.style.left = percent + '%';
+}
+
+// ===== TESTIMONIALS SLIDER =====
+let currentSlide = 0;
+const slides = document.querySelectorAll('.testimonial-slide');
+const dots = document.querySelectorAll('.slider-dot');
+
+function goToSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+}
+
+setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+
+// ===== FAQ =====
+function toggleFaq(el) {
+    const item = el.parentElement;
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+}
+
+// ===== CONTACT FORM =====
+function sendMsg(e) {
+    e.preventDefault();
+    showToast('Message sent successfully! We\'ll get back to you soon 📧');
+    e.target.reset();
+    return false;
+}
+
+// ===== NEWSLETTER =====
+function subscribeNewsletter() {
+    const email = document.getElementById('newsletterEmail').value;
+    if (email && email.includes('@')) {
+        showToast('Subscribed successfully! Welcome to the family 🎉');
+        document.getElementById('newsletterEmail').value = '';
+    } else {
+        showToast('Please enter a valid email address');
+    }
+}
+
+// ===== CHAT WIDGET =====
+let chatOpen = false;
+const chatResponses = [
+    "That's great! Our team will help you with that. 🐾",
+    "We'd love to help! Can you tell me more about your pet?",
+    "I recommend checking our services section for more details!",
+    "Our grooming services are available 7 days a week! 🛁",
+    "Would you like me to connect you with our vet team? 🏥",
+    "You can book appointments directly through our website!",
+    "We have a special offer running this month! Check our pricing page. 💰"
+];
+
+function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatBox').classList.toggle('open', chatOpen);
+}
+
+function sendChat() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const messages = document.getElementById('chatMessages');
+    messages.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+    input.value = '';
+
+    setTimeout(() => {
+        const response = chatResponses[Math.floor(Math.random() * chatResponses.length)];
+        messages.innerHTML += `<div class="chat-msg bot">${response}</div>`;
+        messages.scrollTop = messages.scrollHeight;
+    }, 1000);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+// ===== TOAST =====
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ===== COOKIES =====
+function acceptCookies() {
+    document.getElementById('cookieBanner').classList.remove('show');
+    showToast('Cookies accepted! 🍪');
+}
+
+function declineCookies() {
+    document.getElementById('cookieBanner').classList.remove('show');
+}
+
+// ===== KEYBOARD SHORTCUT =====
+document.addEventListener('keydown', e => {
+    if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        openSearch();
+    }
+});
+</script>
+
+</body>
+</html>
